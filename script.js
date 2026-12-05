@@ -19,20 +19,24 @@ buttonAdd.addEventListener("click", () => {
   course.value = "";
   grade.value = "";
 
-  const row = document.createElement("tr");
-  let info_name = document.createElement("td");
-  let info_course = document.createElement("td");
-  let info_grade = document.createElement("td");
+  if (userData === "" || userCourse === "" || userGrade === "") {
+    return;
+  } else {
+    const row = document.createElement("tr");
+    const info_name = document.createElement("td");
+    const info_course = document.createElement("td");
+    const info_grade = document.createElement("td");
 
-  info_name.textContent = userData;
-  info_course.textContent = userCourse;
-  info_grade.textContent = userGrade;
+    info_name.textContent = userData;
+    info_course.textContent = userCourse;
+    info_grade.textContent = userGrade;
 
-  row.appendChild(info_name);
-  row.appendChild(info_course);
-  row.appendChild(info_grade);
+    row.appendChild(info_name);
+    row.appendChild(info_course);
+    row.appendChild(info_grade);
 
-  student_list.appendChild(row);
+    student_list.appendChild(row);
+  }
 });
 
 buttonCancel.addEventListener("click", () => {
