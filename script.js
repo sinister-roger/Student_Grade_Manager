@@ -60,31 +60,28 @@ buttonAdd.addEventListener("click", () => {
       const correctionName = document.createElement("input");
       const correctionCourse = document.createElement("input");
       const correctionGrade = document.createElement("input");
-
+      const save_btn = document.createElement("button");
+      // input should be there for the user to see
+      correctionName.value = info_name.textContent;
+      correctionCourse.value = info_course.textContent;
+      correctionGrade.value = info_grade.textContent;
+      //reseting value
       info_name.textContent = "";
       info_course.textContent = "";
       info_grade.textContent = "";
 
+      save_btn.textContent = "save";
+
       info_name.appendChild(correctionName);
       info_course.appendChild(correctionCourse);
       info_grade.appendChild(correctionGrade);
+      operation.appendChild(save_btn);
 
-      correctionName.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          info_name.textContent = correctionName.value;
-        }
-      });
-
-      correctionCourse.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          info_course.textContent = correctionCourse.value;
-        }
-      });
-
-      correctionGrade.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          info_grade.textContent = correctionGrade.value;
-        }
+      save_btn.addEventListener("click", () => {
+        info_name.textContent = correctionName.value;
+        info_course.textContent = correctionCourse.value;
+        info_grade.textContent = correctionGrade.value;
+        save_btn.remove();
       });
     });
   }
