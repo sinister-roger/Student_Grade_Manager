@@ -26,16 +26,24 @@ buttonAdd.addEventListener("click", () => {
     const info_name = document.createElement("td");
     const info_course = document.createElement("td");
     const info_grade = document.createElement("td");
+    const operation = document.createElement("td");
+    const edit_btn = document.createElement("button");
+    const delete_btn = document.createElement("button");
 
     info_name.textContent = userData;
     info_course.textContent = userCourse;
     info_grade.textContent = userGrade;
 
+    edit_btn.textContent = "Edit";
+    delete_btn.textContent = "Delete";
+    student_list.appendChild(row);
+
     row.appendChild(info_name);
     row.appendChild(info_course);
     row.appendChild(info_grade);
-
-    student_list.appendChild(row);
+    row.appendChild(operation);
+    operation.appendChild(edit_btn);
+    operation.appendChild(delete_btn);
   }
 });
 
