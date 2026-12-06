@@ -21,18 +21,19 @@ buttonAdd.addEventListener("click", () => {
   course.value = "";
   grade.value = "";
 
-  //collecting data for further manipulation;
-  const student = {
-    name: userData,
-    course: userCourse,
-    grade: Number(userGrade),
-  };
-
-  students.push(student);
   //stopping user to create empty row
   if (userData === "" || userCourse === "" || userGrade === "") {
     return;
   } else {
+    //collecting data for further manipulation;
+    const student = {
+      name: userData,
+      course: userCourse,
+      grade: Number(userGrade),
+    };
+    students.push(student);
+    console.log(students);
+
     //dynamic table element
     const row = document.createElement("tr");
     const info_name = document.createElement("td");
@@ -63,7 +64,10 @@ buttonAdd.addEventListener("click", () => {
 
     //logic for the delete button
     delete_btn.addEventListener("click", () => {
+      const index = students.indexOf(student);
+      students.splice(index, 1);
       row.remove();
+      console.log(students);
     });
 
     ///logic for the edit button
@@ -113,10 +117,16 @@ buttonAdd.addEventListener("click", () => {
         save_btn.remove();
 
         isEditing = false;
+
+        //updating data
+
+        student.name = correctionName.value.trim();
+        student.course = correctionCourse.value.trim();
+        student.grade = Number(correctionGrade.value);
+        console.log(students);
       });
     });
   }
-  console.log(students);
 });
 
 buttonCancel.addEventListener("click", () => {
