@@ -36,14 +36,20 @@ buttonAdd.addEventListener("click", () => {
 
     edit_btn.textContent = "Edit";
     delete_btn.textContent = "Delete";
+
     student_list.appendChild(row);
 
     row.appendChild(info_name);
     row.appendChild(info_course);
     row.appendChild(info_grade);
     row.appendChild(operation);
+
     operation.appendChild(edit_btn);
     operation.appendChild(delete_btn);
+
+    delete_btn.addEventListener("click", () => {
+      row.remove();
+    });
   }
 });
 
