@@ -10,6 +10,8 @@ let userData;
 let userCourse;
 let userGrade;
 
+const students = [];
+
 buttonAdd.addEventListener("click", () => {
   userData = userName.value.trim();
   userCourse = course.value.trim();
@@ -18,6 +20,15 @@ buttonAdd.addEventListener("click", () => {
   userName.value = "";
   course.value = "";
   grade.value = "";
+
+  //collecting data for further manipulation;
+  const student = {
+    name: userData,
+    course: userCourse,
+    grade: Number(userGrade),
+  };
+
+  students.push(student);
   //stopping user to create empty row
   if (userData === "" || userCourse === "" || userGrade === "") {
     return;
@@ -85,6 +96,7 @@ buttonAdd.addEventListener("click", () => {
 
       save_btn.textContent = "save";
       operation.appendChild(save_btn);
+
       //Save button logic
       save_btn.addEventListener("click", () => {
         if (
@@ -104,6 +116,7 @@ buttonAdd.addEventListener("click", () => {
       });
     });
   }
+  console.log(students);
 });
 
 buttonCancel.addEventListener("click", () => {
