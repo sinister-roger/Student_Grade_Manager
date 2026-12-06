@@ -12,6 +12,19 @@ let userGrade;
 
 const students = [];
 
+function calculateAverage() {
+  let total = 0;
+  for (const student of students) {
+    total += student.grade;
+  }
+
+  if (students.length === 0) {
+    return 0;
+  }
+  let average = total / students.length;
+  return average.toFixed(2);
+}
+
 buttonAdd.addEventListener("click", () => {
   userData = userName.value.trim();
   userCourse = course.value.trim();
@@ -32,6 +45,9 @@ buttonAdd.addEventListener("click", () => {
       grade: Number(userGrade),
     };
     students.push(student);
+    calculateAverage();
+    para.textContent = "Average Grade: \n " + calculateAverage();
+    console.log(calculateAverage());
     console.log(students);
 
     //dynamic table element
@@ -66,7 +82,10 @@ buttonAdd.addEventListener("click", () => {
     delete_btn.addEventListener("click", () => {
       const index = students.indexOf(student);
       students.splice(index, 1);
+      calculateAverage();
+      para.textContent = calculateAverage();
       row.remove();
+      console.log(calculateAverage());
       console.log(students);
     });
 
@@ -76,7 +95,6 @@ buttonAdd.addEventListener("click", () => {
       if (isEditing) {
         return;
       }
-
       isEditing = true;
 
       const correctionName = document.createElement("input");
@@ -123,6 +141,9 @@ buttonAdd.addEventListener("click", () => {
         student.name = correctionName.value.trim();
         student.course = correctionCourse.value.trim();
         student.grade = Number(correctionGrade.value);
+        calculateAverage();
+        para.textContent = calculateAverage();
+        console.log(calculateAverage());
         console.log(students);
       });
     });
