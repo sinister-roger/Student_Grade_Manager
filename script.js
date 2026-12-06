@@ -11,9 +11,9 @@ let userCourse;
 let userGrade;
 
 buttonAdd.addEventListener("click", () => {
-  userData = userName.value;
-  userCourse = course.value;
-  userGrade = grade.value;
+  userData = userName.value.trim();
+  userCourse = course.value.trim();
+  userGrade = grade.value.trim();
 
   userName.value = "";
   course.value = "";
@@ -56,6 +56,7 @@ buttonAdd.addEventListener("click", () => {
     });
 
     ///logic for the edit button
+    let isEditing = true;
     edit_btn.addEventListener("click", () => {
       const correctionName = document.createElement("input");
       const correctionCourse = document.createElement("input");
@@ -66,22 +67,33 @@ buttonAdd.addEventListener("click", () => {
       correctionCourse.value = info_course.textContent;
       correctionGrade.value = info_grade.textContent;
       //reseting value
-      info_name.textContent = "";
-      info_course.textContent = "";
-      info_grade.textContent = "";
+      if (isEditing === true) {
+        info_name.textContent = "";
+        info_course.textContent = "";
+        info_grade.textContent = "";
 
-      save_btn.textContent = "save";
+        info_name.appendChild(correctionName);
+        info_course.appendChild(correctionCourse);
+        info_grade.appendChild(correctionGrade);
 
-      info_name.appendChild(correctionName);
-      info_course.appendChild(correctionCourse);
-      info_grade.appendChild(correctionGrade);
-      operation.appendChild(save_btn);
-
+        save_btn.textContent = "save";
+        operation.appendChild(save_btn);
+        isEditing = false;
+      }
       save_btn.addEventListener("click", () => {
-        info_name.textContent = correctionName.value;
-        info_course.textContent = correctionCourse.value;
-        info_grade.textContent = correctionGrade.value;
-        save_btn.remove();
+        if (
+          correctionName.value.trim() === "" ||
+          correctionCourse.value.trim() === "" ||
+          correctionGrade.value.trim() === ""
+        ) {
+          isEditing = true;
+        } else {
+          info_name.textContent = correctionName.value;
+          info_course.textContent = correctionCourse.value;
+          info_grade.textContent = correctionGrade.value;
+          save_btn.remove();
+          isEditing = true;
+        }
       });
     });
   }
