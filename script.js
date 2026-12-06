@@ -3,8 +3,9 @@ const course = document.querySelector("#course");
 const grade = document.querySelector("#grade");
 const buttonAdd = document.querySelector("#button_add");
 const buttonCancel = document.querySelector("#button_cancel");
-const para = document.querySelector("p");
+
 const student_list = document.querySelector("#student_list");
+const averageValue = document.querySelector("#average_value");
 
 let userData;
 let userCourse;
@@ -23,6 +24,10 @@ function calculateAverage() {
   }
   let average = total / students.length;
   return average.toFixed(2);
+}
+
+function displayAverage() {
+  averageValue.textContent = calculateAverage();
 }
 
 buttonAdd.addEventListener("click", () => {
@@ -45,8 +50,8 @@ buttonAdd.addEventListener("click", () => {
       grade: Number(userGrade),
     };
     students.push(student);
-    calculateAverage();
-    para.textContent = "Average Grade: \n " + calculateAverage();
+
+    displayAverage();
     console.log(calculateAverage());
     console.log(students);
 
@@ -82,8 +87,7 @@ buttonAdd.addEventListener("click", () => {
     delete_btn.addEventListener("click", () => {
       const index = students.indexOf(student);
       students.splice(index, 1);
-      calculateAverage();
-      para.textContent = calculateAverage();
+      displayAverage();
       row.remove();
       console.log(calculateAverage());
       console.log(students);
@@ -141,8 +145,8 @@ buttonAdd.addEventListener("click", () => {
         student.name = correctionName.value.trim();
         student.course = correctionCourse.value.trim();
         student.grade = Number(correctionGrade.value);
-        calculateAverage();
-        para.textContent = calculateAverage();
+
+        displayAverage();
         console.log(calculateAverage());
         console.log(students);
       });
