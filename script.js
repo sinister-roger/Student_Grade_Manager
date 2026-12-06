@@ -18,10 +18,11 @@ buttonAdd.addEventListener("click", () => {
   userName.value = "";
   course.value = "";
   grade.value = "";
-
+  //stopping user to create empty row
   if (userData === "" || userCourse === "" || userGrade === "") {
     return;
   } else {
+    //dynamic table element
     const row = document.createElement("tr");
     const info_name = document.createElement("td");
     const info_course = document.createElement("td");
@@ -30,6 +31,7 @@ buttonAdd.addEventListener("click", () => {
     const edit_btn = document.createElement("button");
     const delete_btn = document.createElement("button");
 
+    //dynamically append info to the table
     info_name.textContent = userData;
     info_course.textContent = userCourse;
     info_grade.textContent = userGrade;
@@ -37,6 +39,7 @@ buttonAdd.addEventListener("click", () => {
     edit_btn.textContent = "Edit";
     delete_btn.textContent = "Delete";
 
+    //append the data to the web
     student_list.appendChild(row);
 
     row.appendChild(info_name);
@@ -47,8 +50,42 @@ buttonAdd.addEventListener("click", () => {
     operation.appendChild(edit_btn);
     operation.appendChild(delete_btn);
 
+    //logic for the delete button
     delete_btn.addEventListener("click", () => {
       row.remove();
+    });
+
+    ///logic for the edit button
+    edit_btn.addEventListener("click", () => {
+      const correctionName = document.createElement("input");
+      const correctionCourse = document.createElement("input");
+      const correctionGrade = document.createElement("input");
+
+      info_name.textContent = "";
+      info_course.textContent = "";
+      info_grade.textContent = "";
+
+      info_name.appendChild(correctionName);
+      info_course.appendChild(correctionCourse);
+      info_grade.appendChild(correctionGrade);
+
+      correctionName.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          info_name.textContent = correctionName.value;
+        }
+      });
+
+      correctionCourse.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          info_course.textContent = correctionCourse.value;
+        }
+      });
+
+      correctionGrade.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          info_grade.textContent = correctionGrade.value;
+        }
+      });
     });
   }
 });
