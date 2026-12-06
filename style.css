@@ -1,3 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 h1 {
-  color: green;
+  text-align: center;
+  text-decoration: underline;
+  padding: 10px;
+  margin: 10px;
+}
+
+#detail_input {
+  margin: 8px 20px;
+}
+
+#detail_input label {
+  display: inline-block;
+  width: 100px;
+  margin: 8px;
+  border: 1px solid black;
+  background-color: beige;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#detail_input input {
+  display: inline-block;
+  width: 300px;
+}
+
+#main_button {
+  display: inline-block;
+  margin: 0px 20px 30px;
+}
+
+#button_add,
+#button_cancel {
+  padding: 5px 10px;
+  margin: 5px;
+}
+
+table {
+  width: 80%;
+  margin: 20px auto;
+  background-color: rgb(255, 161, 178);
+}
+tr {
+  background-color: rgb(255, 242, 242);
+}
+th {
+  text-align: center;
+}
+
+#average_container {
+  width: 80%;
+  margin: 50px auto;
+  text-align: center;
+}
+
+#average_value {
+  background-color: beige;
+  border: 1px solid black;
+  border-radius: 8px;
+  width: 150px;
+  margin: 5px auto;
+  text-align: center;
+  padding: 5px;
+}
+
+.student_row {
+  background-color: rgb(255, 242, 242);
+  text-align: center;
+}
+
+.button {
+  padding: 5px 10px;
+  margin: 5px;
+  border-radius: px;
+  border: 1px solid;
 }

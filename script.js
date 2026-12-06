@@ -57,12 +57,25 @@ buttonAdd.addEventListener("click", () => {
 
     //dynamic table element
     const row = document.createElement("tr");
+    row.classList.add("student_row");
+
     const info_name = document.createElement("td");
+    info_name.classList.add("student_name");
+
     const info_course = document.createElement("td");
+    info_course.classList.add("student_course");
+
     const info_grade = document.createElement("td");
+    info_grade.classList.add("student_grade");
+
     const operation = document.createElement("td");
+    operation.classList.add("operation");
+
     const edit_btn = document.createElement("button");
+    edit_btn.classList.add("edit_btn", "button");
+
     const delete_btn = document.createElement("button");
+    delete_btn.classList.add("delete_btn", "button");
 
     //dynamically append info to the table
     info_name.textContent = userData;
@@ -105,6 +118,7 @@ buttonAdd.addEventListener("click", () => {
       const correctionCourse = document.createElement("input");
       const correctionGrade = document.createElement("input");
       const save_btn = document.createElement("button");
+      save_btn.classList.add("save_btn", "button");
 
       // input should be there for the user to see
       correctionName.value = info_name.textContent;
